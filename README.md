@@ -1,28 +1,26 @@
-# 🧬 Bioinformatics Toolkit
+# DNA Sequence Analyzer
 
-A Python + Streamlit web application for DNA sequence analysis.
+Explore a DNA sequence in Streamlit. The five sidebar tools cover base counts, GC percentage, translation, reverse complement and codon usage.
 
-## Features
-- DNA Analyzer
-- GC Content Calculator
-- Protein Translation
-- Reverse Complement
-- Codon Usage Analysis
+## Run locally
 
-## Run Locally
+From this directory in a fresh Python environment, run
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
+```sh
+python -m pip install streamlit
+python -m streamlit run app.py
+```
 
+## Try a nine-base example
 
----
+Paste `ATGGCTGCT` without a FASTA header. Select a tool and click **Run Analysis**.
 
-# 🚀 4. How to update your GitHub repo (after changes)
+| Tool | Expected result |
+| --- | --- |
+| DNA Analyzer | A = 1, T = 3, G = 3, C = 2 |
+| GC Content | 5 of 9 bases, or 55.56% |
+| Protein Translator | MAA |
+| Reverse Complement | AGCAGCCAT |
+| Codon Usage | ATG × 1 and GCT × 2 |
 
-Inside your project folder:
-
-```bash id="git1"
-git add .
-git commit -m "updated bioinformatics toolkit"
-git push origin main
+Whitespace and case are normalized. Use A, C, G and T only. Translation and codon counts use complete triplets starting at the first base. A trailing partial triplet is ignored.
