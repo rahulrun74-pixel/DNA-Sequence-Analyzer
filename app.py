@@ -75,10 +75,16 @@ dna = st.text_area(
 
 if st.button("🧬 Run Analysis", use_container_width=True):
 
-    dna = dna.strip().upper()
+    dna = "".join(dna.split()).upper()
 
     if dna == "":
         st.error("Please enter a DNA sequence.")
+
+    elif set(dna) - set("ACGT"):
+        st.error("Use only A, C, G and T. Remove FASTA headers before analysis.")
+
+    elif tool in ("Protein Translator", "Codon Usage") and len(dna) < 3:
+        st.error("Please enter at least one complete codon (three bases).")
 
     # ==========================================
     # DNA Analyzer
